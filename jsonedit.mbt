@@ -1,13 +1,14 @@
 ///|
+#derive(Debug, Eq)
 enum JsonEdit {
   Object(
     Map[String, JsonEdit],
     added~ : Map[String, Json],
-    deleted~ : Map[String, Json]
+    deleted~ : Map[String, Json],
   )
   Array(Array[JsonArrayEdit?])
   Replace(old~ : Json, new~ : Json)
-} derive(Debug, Eq)
+}
 
 ///|
 #deprecated("`JsonEdit` is internal to jsondiff")
@@ -18,12 +19,13 @@ pub extend JsonEdit with @debug.Debug::{to_repr}
 pub extend JsonEdit with Eq::{not_equal, equal}
 
 ///|
+#derive(Debug, Eq)
 enum JsonArrayEdit {
   Modification(JsonEdit)
   NoChange(Json)
   Delete(Json)
   Insert(Json)
-} derive(Debug, Eq)
+}
 
 ///|
 #deprecated("`JsonArrayEdit` is internal to jsondiff")
