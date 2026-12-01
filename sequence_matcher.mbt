@@ -24,12 +24,13 @@ fn Match::new(first_start : Int32, second_start : Int32, size : Int32) -> Match 
 /// - `Insert`: range only exists in the second sequence.
 /// - `Delete`: range only exists in the first sequence.
 /// - `Replace`: range changed from first to second.
+#derive(Eq)
 priv enum OpTag {
   Equal
   Insert
   Delete
   Replace
-} derive(Eq)
+}
 
 ///|
 /// One edit operation over two half-open intervals.

@@ -3,6 +3,7 @@ package "moonbit-community/jsondiff"
 
 import {
   "moonbitlang/core/debug",
+  "moonbitlang/core/json",
 }
 
 // Values
@@ -10,7 +11,8 @@ import {
 // Errors
 
 // Types and methods
-type JsonArrayEdit derive(Eq, @debug.Debug)
+#derive(Eq, @debug.Debug)
+type JsonArrayEdit
 #deprecated
 pub fn JsonArrayEdit::equal(Self, Self) -> Bool
 #deprecated
@@ -19,10 +21,11 @@ pub fn JsonArrayEdit::not_equal(Self, Self) -> Bool
 pub fn JsonArrayEdit::to_repr(Self) -> @debug.Repr
 
 type JsonDiff
-pub fn JsonDiff::diff(Json, Json, keys_only? : Bool) -> Self
-pub fn JsonDiff::diff_string(Json, Json, keys_only? : Bool, terminal? : Bool) -> String?
+pub fn JsonDiff::diff(@json.Json, @json.Json, keys_only? : Bool) -> Self
+pub fn JsonDiff::diff_string(@json.Json, @json.Json, keys_only? : Bool, terminal? : Bool) -> String?
 
-type JsonEdit derive(Eq, @debug.Debug)
+#derive(Eq, @debug.Debug)
+type JsonEdit
 #deprecated
 pub fn JsonEdit::equal(Self, Self) -> Bool
 #deprecated
